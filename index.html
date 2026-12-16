@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Monto Basketball</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;padding-bottom:90px}
+header{padding:25px 20px;background:#111;border-bottom:1px solid #333;text-align:center}
+.logo{font-size:32px;font-weight:900;letter-spacing:3px}
+.logo span{color:#aaa}
+header p{color:#999;font-size:12px;letter-spacing:3px}
+main{max-width:850px;margin:auto;padding:20px}
+.page{display:none}
+.page.active{display:block}
+.hero{background:linear-gradient(135deg,#292929,#080808);border:1px solid #444;border-radius:16px;padding:35px 22px;margin-bottom:22px}
+.hero h1{font-size:38px;margin:0 0 10px}
+.hero p{color:#bbb;line-height:1.6}
+h2{font-size:24px}
+.card{background:#151515;border:1px solid #333;border-radius:13px;padding:18px;margin:12px 0}
+.card h3{margin:0 0 8px}
+.muted{color:#999;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.player{background:#171717;border:1px solid #333;border-radius:12px;padding:18px;text-align:center}
+.number{font-size:35px;font-weight:bold}
+button{background:white;color:black;border:0;border-radius:8px;padding:11px 16px;font-weight:bold;cursor:pointer}
+button.secondary{background:#333;color:white}
+input{width:100%;padding:12px;margin:7px 0 13px;background:#222;color:white;border:1px solid #444;border-radius:7px}
+nav{position:fixed;bottom:0;left:0;width:100%;background:#101010;border-top:1px solid #333;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
+nav button{background:transparent;color:#aaa;padding:8px 5px;font-size:11px}
+nav button.active{color:white;background:#292929}
+footer{text-align:center;color:#666;padding:25px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">MONTO <span>BASKETBALL</span></div>
+ <p>ONE TEAM. ONE FAMILY.</p>
+</header>
+
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <p>WELCOME TO</p>
+  <h1>MONTO<br>BASKETBALL.</h1>
+  <p>Official team app. Players, games, training and team news.</p>
+  <button onclick="showPage('players')">MEET THE TEAM →</button>
+ </div>
+ <h2>TEAM UPDATES</h2>
+ <div class="card">
+  <h3>🏀 Next Game</h3>
+  <p id="homeGame" class="muted">Game details coming soon.</p>
+ </div>
+ <div class="card">
+  <h3>⏰ Training</h3>
+  <p id="homeTraining" class="muted">Training details coming soon.</p>
+ </div>
+ <div class="card">
+  <h3>🏆 Player of the Month</h3>
+  <p id="homeAward" class="muted">Coming soon.</p>
+ </div>
+</section>
+
+<section id="players" class="page">
+ <h2>OUR PLAYERS</h2>
+ <p class="muted">Meet the Monto Basketball team.</p>
+ <div id="playerList" class="grid"></div>
+</section>
+
+<section id="games" class="page">
+ <h2>GAME SCHEDULE</h2>
+ <div class="card">
+  <h3>🏀 Upcoming Games</h3>
+  <p id="gameDetails" class="muted">No games added yet.</p>
+ </div>
+</section>
+
+<section id="training" class="page">
+ <h2>TRAINING TIME</h2>
+ <div class="card">
+  <h3>🏋️ Team Training</h3>
+  <p id="trainingDetails" class="muted">Training schedule coming soon.</p>
+ </div>
+</section>
+
+<section id="awards" class="page">
+ <h2>PLAYER OF THE MONTH</h2>
+ <div class="card">
+  <div style="font-size:45px">🏆</div>
+  <h3 id="awardName">Not announced yet</h3>
+  <p class="muted">Monto Basketball monthly award.</p>
+ </div>
+</section>
+
+<section id="admin" class="page">
+ <h2>ADMIN PANEL</h2>
+ <div class="card">
+  <h3>Manage Players</h3>
+  <input id="newName" placeholder="Player name">
+  <input id="newNumber" placeholder="Jersey number">
+  <button onclick="addPlayer()">ADD PLAYER</button>
+ </div>
+ <div class="card">
+  <h3>Update Game</h3>
+  <input id="gameInput" placeholder="Example: Monto vs Miskayezunan">
+  <input id="gameDate" placeholder="Date and time">
+  <button onclick="saveGame()">SAVE GAME</button>
+ </div>
+ <div class="card">
+  <h3>Update Training</h3>
+  <input id="trainingInput" placeholder="Training day, time and place">
+  <button onclick="saveTraining()">SAVE TRAINING</button>
+ </div>
+ <div class="card">
+  <h3>Choose Player of the Month</h3>
+  <input id="awardInput" placeholder="Player name">
+  <button onclick="saveAward()">SAVE AWARD</button>
+ </div>
+ <p class="muted">Demo admin: changes are saved in this browser only. Secure private admin access will need to be connected before public launch.</p>
+</section>
+</main>
+
+<footer>© MONTO BASKETBALL · OFFICIAL TEAM APP</footer>
+
+<nav>
+ <button class="active" onclick="showPage('home',this)">⌂<br>HOME</button>
+ <button onclick="showPage('players',this)">♟<br>PLAYERS</button>
+ <button onclick="showPage('games',this)">🏀<br>GAMES</button>
+ <button onclick="showPage('training',this)">◷<br>TRAINING</button>
+ <button onclick="showPage('awards',this)">🏆<br>AWARDS</button>
+ <button onclick="showPage('admin',this)">⚙<br>ADMIN</button>
+</nav>
+
+<script>
+let players=[
+ {name:"Yadel",number:"99"},
+ {name:"Yod",number:"11"},
+ {name:"Nati",number:"30"},
+ {name:"Nathan",number:"1"},
+ {name:"Sele",number:"24"},
+ {name:"Akiya",number:"4"},
+ {name:"Jonathan",number:""},
+ {name:"Dawit",number:""},
+ {name:"Akrem",number:""},
+ {name:"Nahom D",number:""}
+];
+
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ else document.querySelectorAll('nav button')[0].classList.add('active');
+ window.scrollTo(0,0);
+}
+
+function renderPlayers(){
+ document.getElementById('playerList').innerHTML=players.map(p=>
+ `<div class="player">
+ <div class="number">#${p.number||'—'}</div>
+ <h3>${safe(p.name)}</h3>
+ <p class="muted">MONTO PLAYER</p>
+ </div>`).join('');
+}
+
+function safe(value){
+ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function addPlayer(){
+ let name=document.getElementById('newName').value.trim();
+ let number=document.getElementById('newNumber').value.trim();
+ if(!name){alert('Enter a player name');return;}
+ players.push({name,number});
+ localStorage.setItem('montoPlayers',JSON.stringify(players));
+ renderPlayers();
+ document.getElementById('newName').value='';
+ document.getElementById('newNumber').value='';
+ alert('Player added!');
+}
+
+function saveGame(){
+ let value=document.getElementById('gameInput').value+' — '+document.getElementById('gameDate').value;
+ if(!value.trim()){alert('Enter game details');return;}
+ localStorage.setItem('montoGame',value);
+ update();
+ alert('Game updated!');
+}
+
+function saveTraining(){
+ let value=document.getElementById('trainingInput').value;
+ if(!value.trim()){alert('Enter training details');return;}
+ localStorage.setItem('montoTraining',value);
+ update();
+ alert('Training updated!');
+}
+
+function saveAward(){
+ let value=document.getElementById('awardInput').value.trim();
+ if(!value){alert('Enter a player name');return;}
+ localStorage.setItem('montoAward',value);
+ update();
+ alert('Award updated!');
+}
+
+function update(){
+ let game=localStorage.getItem('montoGame')||'Game details coming soon.';
+ let training=localStorage.getItem('montoTraining')||'Training details coming soon.';
+ let award=localStorage.getItem('montoAward')||'Not announced yet';
+ document.getElementById('gameDetails').textContent=game;
+ document.getElementById('homeGame').textContent=game;
+ document.getElementById('trainingDetails').textContent=training;
+ document.getElementById('homeTraining').textContent=training;
+ document.getElementById('awardName').textContent=award;
+ document.getElementById('homeAward').textContent=award;
+ let saved=localStorage.getItem('montoPlayers');
+ if(saved){try{players=JSON.parse(saved)}catch(e){}}
+ renderPlayers();
+}
+update();
+</script>
+</body>
+</html>
